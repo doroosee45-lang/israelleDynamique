@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dynamique Israël Mutombo — Citoyens Éveillés de la RDC</title>
+<meta name="description" content="La Dynamique Israël Mutombo — Mouvement citoyen apolitique pour la vérité, la dignité et le changement en RDC. Informer, Dénoncer, Mobiliser, Protéger." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════════════════════════ */
+:root {
+  --ink:      #0A0F1A;
+  --ink-2:    #111827;
+  --ink-3:    #1E2D3D;
+  --gold:     #C9922A;
+  --gold-l:   #E8B84B;
+  --gold-pale:#F7E8C4;
+  --red:      #B52A2A;
+  --cream:    #F5F0E6;
+  --warm:     #EDE5D4;
+  --gray:     #8B8070;
+  --gray-l:   #C5B9A8;
+  --white:    #FEFCF8;
+  --green:    #1B6B45;
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-cond:    'Barlow Condensed', sans-serif;
+  --ff-body:    'Barlow', sans-serif;
+
+  --r-sm: 4px; --r-md: 8px; --r-lg: 16px; --r-xl: 24px;
+  --t: 0.22s ease;
+  --nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--ff-body);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a  { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════════════════════ */
+.page { display: none; min-height: 100vh; padding-top: var(--nav-h); animation: pageIn .35s ease; }
+.page.active { display: block; }
+@keyframes pageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h); z-index: 1000;
+  background: var(--ink);
+  border-bottom: 2px solid var(--gold);
+  display: flex; align-items: center; padding: 0 2.5rem;
+  gap: 2rem;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+}
+.nav-logo-mark {
+  width: 42px; height: 42px; background: var(--gold);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-cond); font-size: 1.1rem; font-weight: 800;
+  color: var(--ink); letter-spacing: -0.5px;
+}
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.nav-logo-text strong { font-family: var(--ff-cond); font-size: 0.9rem; font-weight: 800; color: var(--cream); letter-spacing: 0.02em; }
+.nav-logo-text span   { font-size: 0.65rem; color: var(--gold); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.nav-links {
+  display: flex; gap: 0; flex: 1; justify-content: center;
+  list-style: none;
+}
+.nav-links li a {
+  padding: 8px 14px; font-size: 0.82rem; font-weight: 600;
+  color: var(--gray-l); text-transform: uppercase; letter-spacing: 0.07em;
+  transition: color var(--t); font-family: var(--ff-cond); font-size: 0.85rem;
+  white-space: nowrap;
+}
+.nav-links li a:hover,
+.nav-links li a.active { color: var(--gold); }
+.nav-links li a.active { position: relative; }
+.nav-links li a.active::after {
+  content: ''; position: absolute; bottom: -2px; left: 14px; right: 14px;
+  height: 2px; background: var(--gold); border-radius: 1px;
+}
+
+.nav-cta {
+  flex-shrink: 0;
+  background: var(--gold); color: var(--ink);
+  padding: 9px 20px; border-radius: var(--r-md);
+  font-family: var(--ff-cond); font-size: 0.85rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  transition: background var(--t);
+}
+.nav-cta:hover { background: var(--gold-l); }
+
+.nav-burger { display: none; color: var(--cream); font-size: 1.4rem; padding: 4px; }
+.nav-mobile { display: none; }
+
+/* ═══════════════════════════════════════════════════════
+   BUTTONS & BADGES
+═══════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: var(--r-md);
+  font-family: var(--ff-cond); font-size: 0.95rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  transition: all var(--t); cursor: pointer; border: none;
+}
+.btn-gold   { background: var(--gold); color: var(--ink); }
+.btn-gold:hover   { background: var(--gold-l); transform: translateY(-1px); }
+.btn-outline{ background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+.btn-outline:hover { background: var(--gold); color: var(--ink); }
+.btn-dark   { background: var(--ink); color: var(--cream); }
+.btn-dark:hover   { background: var(--ink-3); }
+.btn-red    { background: var(--red); color: white; }
+.btn-red:hover    { background: #C0392B; transform: translateY(-1px); }
+.btn-sm { padding: 8px 16px; font-size: 0.8rem; }
+.btn-lg { padding: 16px 36px; font-size: 1.05rem; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 700;
+  font-family: var(--ff-cond); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.badge-gold   { background: var(--gold-pale); color: #7A5500; }
+.badge-red    { background: #FCEAEA; color: var(--red); }
+.badge-green  { background: #E6F4EF; color: var(--green); }
+.badge-dark   { background: var(--ink-3); color: var(--cream); }
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT UTILS
+═══════════════════════════════════════════════════════ */
+.container { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 80px 0; }
+.section-sm { padding: 48px 0; }
+.section-lg { padding: 120px 0; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; }
+
+.flex   { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-1 { gap: .5rem; } .gap-2 { gap: 1rem; } .gap-3 { gap: 1.5rem; }
+
+.text-center { text-align: center; }
+.text-gold   { color: var(--gold); }
+.text-red    { color: var(--red); }
+.text-gray   { color: var(--gray); }
+.text-cream  { color: var(--cream); }
+
+/* ═══════════════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════════════ */
+.display-xl { font-family: var(--ff-display); font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--ff-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; line-height: 1.1; }
+.display-md { font-family: var(--ff-display); font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+.h2 { font-family: var(--ff-cond); font-size: 2.2rem; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; }
+.h3 { font-family: var(--ff-cond); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.eyebrow { font-family: var(--ff-cond); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); }
+.lead { font-size: 1.15rem; line-height: 1.7; color: var(--gray); font-weight: 400; }
+
+.divider-gold { height: 3px; width: 60px; background: var(--gold); border-radius: 2px; margin: 16px 0; }
+.divider-gold.center { margin: 16px auto; }
+
+/* ═══════════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--warm);
+  border-radius: var(--r-lg);
+  padding: 1.75rem;
+  transition: all var(--t);
+}
+.card:hover { border-color: var(--gold); box-shadow: 0 8px 32px rgba(201,146,42,.12); transform: translateY(-2px); }
+.card-dark { background: var(--ink-2); border-color: rgba(255,255,255,.07); color: var(--cream); }
+.card-dark:hover { border-color: rgba(201,146,42,.5); }
+
+/* ═══════════════════════════════════════════════════════
+   FORMS
+═══════════════════════════════════════════════════════ */
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 6px; font-family: var(--ff-cond); }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 12px 16px;
+  background: var(--cream); border: 1.5px solid var(--warm);
+  border-radius: var(--r-md); font-family: var(--ff-body); font-size: 0.92rem;
+  color: var(--ink); outline: none; transition: border-color var(--t);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); background: var(--white); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B8070' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-error { font-size: 0.78rem; color: var(--red); margin-top: 4px; }
+.form-hint  { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════════
+   HERO — PAGE ACCUEIL
+═══════════════════════════════════════════════════════ */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--ink);
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9922A' fill-opacity='0.04'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0L80 12v2L54 40h-2zm4 0L80 16v2L58 40h-2zm4 0L80 20v2L62 40h-2zm4 0L80 24v2L66 40h-2zm4 0L80 28v2L70 40h-2zm4 0L80 32v2L74 40h-2zm4 0L80 36v2L78 40h-2zm4 0L80 40v-2h-2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-left {
+  padding: 80px 60px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 1;
+}
+.hero-slogan-strip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(201,146,42,.12); border: 1px solid rgba(201,146,42,.3);
+  border-radius: 20px; padding: 6px 16px; margin-bottom: 2rem; width: fit-content;
+}
+.hero-slogan-strip span { font-family: var(--ff-cond); font-size: 0.8rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-title { color: var(--cream); margin-bottom: 1.5rem; }
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-desc { color: var(--gray-l); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2.5rem; max-width: 480px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem; }
+.hero-stats { display: flex; gap: 2.5rem; border-top: 1px solid rgba(255,255,255,.08); padding-top: 2rem; }
+.hero-stat-val { font-family: var(--ff-cond); font-size: 2rem; font-weight: 800; color: var(--gold); display: block; }
+.hero-stat-lbl { font-size: 0.72rem; color: var(--gray-l); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--ink-3) 0%, var(--ink) 100%);
+}
+.hero-map-visual {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+  padding: 2rem;
+}
+.hero-map-rdc {
+  width: 320px; height: 320px;
+  border: 2px solid rgba(201,146,42,.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,146,42,0.2); }
+  50% { box-shadow: 0 0 0 30px rgba(201,146,42,0); }
+}
+.hero-map-inner {
+  width: 240px; height: 240px;
+  background: rgba(201,146,42,.08);
+  border-radius: 50%;
+  border: 1px solid rgba(201,146,42,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+.hero-map-dots {
+  position: absolute; width: 100%; height: 100%;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-map-dot {
+  position: absolute; width: 8px; height: 8px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold);
+}
+.hero-province-pills {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  max-width: 350px;
+}
+.province-pill {
+  font-size: 0.68rem; font-family: var(--ff-cond); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.05); color: var(--gray-l);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.province-pill.active { background: rgba(201,146,42,.15); color: var(--gold); border-color: rgba(201,146,42,.3); }
+
+/* ═══════════════════════════════════════════════════════
+   ANTI-VALEURS SECTION
+═══════════════════════════════════════════════════════ */
+.antivaleurs { background: var(--ink); padding: 80px 0; }
+.av-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: rgba(255,255,255,.06); }
+.av-item {
+  background: var(--ink); padding: 2rem 1.5rem; text-align: center;
+  transition: background var(--t);
+}
+.av-item:hover { background: rgba(201,146,42,.08); }
+.av-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.av-name { font-family: var(--ff-cond); font-size: 0.95rem; font-weight: 800; color: var(--cream); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: .5rem; }
+.av-desc { font-size: 0.78rem; color: var(--gray-l); line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════════
+   ACTIONS SECTION
+═══════════════════════════════════════════════════════ */
+.actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.action-card {
+  background: var(--white); border: 1px solid var(--warm);
+  border-radius: var(--r-lg); padding: 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: all var(--t); position: relative; overflow: hidden;
+}
+.action-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.action-card.red::before  { background: var(--red); }
+.action-card.gold::before { background: var(--gold); }
+.action-card.green::before{ background: var(--green); }
+.action-card.blue::before { background: #1B5C8B; }
+.action-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+.action-icon { font-size: 2.5rem; }
+.action-title { font-family: var(--ff-cond); font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.action-desc  { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT / VALEURS
+═══════════════════════════════════════════════════════ */
+.about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-img-block {
+  position: relative;
+  height: 500px;
+}
+.about-img-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-3) 100%);
+  border-radius: var(--r-xl);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.about-flag { font-size: 8rem; }
+.about-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--gold); border-radius: var(--r-lg);
+  padding: 1.25rem 1.5rem; text-align: center;
+  box-shadow: 0 8px 32px rgba(201,146,42,.4);
+}
+.about-badge-num { font-family: var(--ff-cond); font-size: 2.5rem; font-weight: 900; color: var(--ink); display: block; }
+.about-badge-txt { font-size: 0.72rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.valeurs-list { display: flex; flex-direction: column; gap: .75rem; margin: 1.5rem 0; }
+.valeur-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: var(--cream); border-radius: var(--r-md);
+  border-left: 3px solid var(--gold);
+}
+.valeur-item span:first-child { font-size: 1.2rem; flex-shrink: 0; }
+.valeur-item strong { font-family: var(--ff-cond); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ═══════════════════════════════════════════════════════
+   CHIFFRES CLÉS
+═══════════════════════════════════════════════════════ */
+.chiffres { background: var(--gold); padding: 60px 0; }
+.chiffres-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; text-align: center; }
+.chiffre-val { font-family: var(--ff-display); font-size: 3.5rem; font-weight: 900; color: var(--ink); display: block; }
+.chiffre-lbl { font-family: var(--ff-cond); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+
+/* ═══════════════════════════════════════════════════════
+   TÉMOIGNAGES
+═══════════════════════════════════════════════════════ */
+.temoignages { background: var(--ink); padding: 80px 0; }
+.temoignage-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r-xl); padding: 2rem;
+  position: relative;
+}
+.temoignage-card::before { content: '"'; font-family: var(--ff-display); font-size: 5rem; color: var(--gold); opacity: .3; position: absolute; top: 1rem; left: 1.5rem; line-height: 1; }
+.temoignage-text { font-size: 0.95rem; color: var(--gray-l); line-height: 1.7; margin-bottom: 1.25rem; padding-top: 2rem; font-style: italic; }
+.temoignage-author { display: flex; align-items: center; gap: 10px; }
+.temoignage-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-cond); font-weight: 800; color: var(--ink); font-size: 1rem;
+}
+.temoignage-name { font-family: var(--ff-cond); font-weight: 700; color: var(--cream); font-size: 0.9rem; }
+.temoignage-loc  { font-size: 0.72rem; color: var(--gray-l); }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE SIGNALEMENTS
+═══════════════════════════════════════════════════════ */
+.signal-hero {
+  background: linear-gradient(135deg, var(--red) 0%, #8B1A1A 100%);
+  padding: 80px 0; text-align: center; color: white;
+}
+.signal-form-section { background: var(--cream); padding: 80px 0; }
+.signal-form-card {
+  background: var(--white); border-radius: var(--r-xl);
+  padding: 3rem; box-shadow: 0 4px 32px rgba(0,0,0,.08);
+  max-width: 720px; margin: 0 auto;
+}
+.signal-types { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 1.5rem 0; }
+.signal-type {
+  padding: 1rem; border-radius: var(--r-md);
+  border: 2px solid var(--warm); text-align: center;
+  cursor: pointer; transition: all var(--t);
+}
+.signal-type:hover, .signal-type.selected {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+}
+.signal-type span { font-size: 1.5rem; display: block; margin-bottom: .25rem; }
+.signal-type strong { font-family: var(--ff-cond); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.signal-steps { display: flex; align-items: center; gap: 0; margin-bottom: 2rem; }
+.signal-step {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.signal-step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--warm); color: var(--gray);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-cond); font-weight: 700; font-size: 0.85rem;
+  position: relative; z-index: 1;
+}
+.signal-step.done .signal-step-num   { background: var(--green); color: white; }
+.signal-step.active .signal-step-num { background: var(--gold); color: var(--ink); }
+.signal-step-lbl { font-size: 0.68rem; color: var(--gray); font-family: var(--ff-cond); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.signal-step-active .signal-step-lbl { color: var(--gold); }
+.step-line { flex: 1; height: 1px; background: var(--warm); margin-bottom: 16px; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE ACTUALITÉ / BLOG
+═══════════════════════════════════════════════════════ */
+.actualite-hero {
+  background: var(--ink); padding: 60px 0; color: var(--cream);
+  border-bottom: 3px solid var(--gold);
+}
+.actu-card {
+  background: var(--white); border: 1px solid var(--warm);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: all var(--t);
+}
+.actu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.1); border-color: var(--gold); }
+.actu-img {
+  height: 200px; overflow: hidden;
+  background: linear-gradient(135deg, var(--ink-3), var(--ink));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+.actu-body { padding: 1.25rem; }
+.actu-type { font-family: var(--ff-cond); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: .5rem; }
+.actu-title { font-family: var(--ff-cond); font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.3; }
+.actu-excerpt { font-size: 0.83rem; color: var(--gray); line-height: 1.6; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.actu-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--gray-l); border-top: 1px solid var(--warm); padding-top: .75rem; margin-top: .75rem; }
+.actu-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+.actu-filter {
+  padding: 7px 18px; border-radius: 20px;
+  border: 1.5px solid var(--warm); background: transparent;
+  font-family: var(--ff-cond); font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray);
+  cursor: pointer; transition: all var(--t);
+}
+.actu-filter:hover, .actu-filter.active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE À PROPOS
+═══════════════════════════════════════════════════════ */
+.apropos-hero {
+  background: var(--ink-2); padding: 80px 0;
+  border-bottom: 3px solid var(--gold);
+}
+.mission-box {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-l) 100%);
+  border-radius: var(--r-xl); padding: 3rem;
+  position: relative; overflow: hidden;
+}
+.mission-box::before {
+  content: '☝'; position: absolute; right: 2rem; top: 1rem;
+  font-size: 6rem; opacity: .15;
+}
+.valeurs-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--warm); margin: 3rem 0; }
+.valeur-box {
+  background: var(--white); padding: 2rem 1.5rem; text-align: center;
+}
+.valeur-box-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.valeur-box-title { font-family: var(--ff-cond); font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: .5rem; }
+.valeur-box-desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.equipe-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+.equipe-card {
+  text-align: center; padding: 2rem;
+  background: var(--white); border: 1px solid var(--warm);
+  border-radius: var(--r-xl); transition: all var(--t);
+}
+.equipe-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.equipe-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--ink), var(--ink-3));
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; border: 3px solid var(--gold);
+}
+.equipe-name { font-family: var(--ff-cond); font-size: 1rem; font-weight: 800; text-transform: uppercase; margin-bottom: .25rem; }
+.equipe-role { font-size: 0.8rem; color: var(--gold); font-weight: 600; font-family: var(--ff-cond); text-transform: uppercase; letter-spacing: 0.06em; }
+.equipe-province { font-size: 0.75rem; color: var(--gray); margin-top: .25rem; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE INNOVATION
+═══════════════════════════════════════════════════════ */
+.innovation-hero {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-3) 100%);
+  padding: 80px 0; position: relative; overflow: hidden;
+}
+.innovation-hero::before {
+  content: '🚀'; position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+  font-size: 12rem; opacity: .05;
+}
+.innov-cat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.innov-cat-card {
+  background: var(--white); border: 1px solid var(--warm);
+  border-radius: var(--r-xl); padding: 2rem;
+  text-align: center; transition: all var(--t);
+  cursor: pointer;
+}
+.innov-cat-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(201,146,42,.15); }
+.innov-cat-icon { font-size: 3rem; margin-bottom: 1rem; }
+.innov-cat-title { font-family: var(--ff-cond); font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: .5rem; }
+.innov-cat-desc  { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+
+.innov-projets-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.innov-projet-card {
+  background: var(--ink-2); border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r-xl); padding: 1.5rem;
+  transition: all var(--t);
+}
+.innov-projet-card:hover { border-color: rgba(201,146,42,.4); transform: translateY(-3px); }
+.innov-projet-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+.innov-projet-icon { width: 44px; height: 44px; background: rgba(201,146,42,.15); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+.innov-projet-title { font-family: var(--ff-cond); font-size: 1rem; font-weight: 700; color: var(--cream); text-transform: uppercase; }
+.innov-projet-author { font-size: 0.72rem; color: var(--gold); }
+.innov-projet-desc { font-size: 0.82rem; color: var(--gray-l); line-height: 1.6; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.innov-projet-footer { display: flex; justify-content: space-between; align-items: center; }
+.innov-votes { font-family: var(--ff-cond); font-size: 0.8rem; color: var(--gray-l); }
+.innov-province { font-size: 0.7rem; color: var(--gray); font-family: var(--ff-cond); font-weight: 700; text-transform: uppercase; }
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: var(--r-xl);
+  width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+  animation: modalIn .3s ease;
+}
+@keyframes modalIn { from { opacity:0; transform:scale(.95) translateY(20px); } to { opacity:1; transform:none; } }
+.modal-header {
+  background: var(--ink); padding: 1.5rem 2rem;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 2px solid var(--gold);
+}
+.modal-header h3 { font-family: var(--ff-cond); font-size: 1.2rem; font-weight: 800; color: var(--cream); text-transform: uppercase; letter-spacing: 0.06em; }
+.modal-close-btn { color: var(--gray-l); font-size: 1.4rem; cursor: pointer; padding: 4px; transition: color var(--t); }
+.modal-close-btn:hover { color: var(--cream); }
+.modal-body { padding: 2rem; }
+.innov-submit-steps { display: flex; gap: 8px; margin-bottom: 2rem; }
+.innov-submit-step { flex: 1; height: 4px; background: var(--warm); border-radius: 2px; }
+.innov-submit-step.active { background: var(--gold); }
+.innov-submit-step.done   { background: var(--green); }
+.innov-cat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem; }
+.innov-cat-pill {
+  padding: 8px 16px; border-radius: 20px;
+  border: 1.5px solid var(--warm); background: transparent;
+  font-family: var(--ff-cond); font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; cursor: pointer; transition: all var(--t);
+}
+.innov-cat-pill:hover, .innov-cat-pill.selected { border-color: var(--gold); background: var(--gold-pale); color: #7A5500; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE CONTACT
+═══════════════════════════════════════════════════════ */
+.contact-hero {
+  background: var(--ink); padding: 60px 0;
+  border-bottom: 3px solid var(--gold);
+}
+.contact-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+.contact-info-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 1.75rem; }
+.contact-info-icon { width: 44px; height: 44px; background: var(--gold-pale); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.contact-info-label { font-family: var(--ff-cond); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); display: block; margin-bottom: 2px; }
+.contact-info-val { font-size: 0.9rem; color: var(--ink); font-weight: 500; }
+.social-links { display: flex; gap: 10px; margin-top: 2rem; }
+.social-link { width: 42px; height: 42px; border-radius: var(--r-md); background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--t); }
+.social-link:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+footer {
+  background: var(--ink); padding: 60px 0 30px;
+  border-top: 3px solid var(--gold);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.footer-logo  { width: 40px; height: 40px; background: var(--gold); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-family: var(--ff-cond); font-weight: 900; font-size: 1rem; color: var(--ink); }
+.footer-desc  { font-size: 0.85rem; color: var(--gray-l); line-height: 1.6; margin-bottom: 1.5rem; }
+.footer-slogan { font-family: var(--ff-display); font-style: italic; color: var(--gold); font-size: 0.9rem; }
+.footer-col-title { font-family: var(--ff-cond); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.footer-links a { font-size: 0.85rem; color: var(--gray-l); transition: color var(--t); }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 0.78rem; color: var(--gray); }
+.footer-mission { font-family: var(--ff-cond); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-l); }
+
+/* ═══════════════════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 3000;
+  background: var(--ink); color: var(--cream);
+  padding: 14px 20px; border-radius: var(--r-md);
+  border-left: 4px solid var(--gold);
+  font-family: var(--ff-body); font-size: 0.875rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  transform: translateY(100px); opacity: 0;
+  transition: all .4s cubic-bezier(.175,.885,.32,1.275);
+  max-width: 360px;
+}
+.toast.show { transform: none; opacity: 1; }
+.toast.success { border-color: var(--green); }
+.toast.error   { border-color: var(--red); }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero         { grid-template-columns: 1fr; }
+  .hero-right   { display: none; }
+  .hero-left    { padding: 60px 2rem; }
+  .footer-grid  { grid-template-columns: 1fr 1fr; }
+  .about-split  { grid-template-columns: 1fr; }
+  .about-img-block { height: 300px; }
+  .actions-grid { grid-template-columns: repeat(2,1fr); }
+  .av-grid      { grid-template-columns: repeat(3,1fr); }
+  .valeurs-grid { grid-template-columns: repeat(3,1fr); }
+  .equipe-grid  { grid-template-columns: repeat(2,1fr); }
+  .chiffres-grid{ grid-template-columns: repeat(2,1fr); gap: 2rem; }
+  .innov-cat-grid{ grid-template-columns: repeat(2,1fr); }
+  .innov-projets-grid{ grid-template-columns: repeat(2,1fr); }
+  .contact-layout{ grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links    { display: none; }
+  .nav-cta      { display: none; }
+  .nav-burger   { display: block; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2       { grid-template-columns: 1fr; }
+  .chiffres-grid{ grid-template-columns: repeat(2,1fr); }
+  .av-grid      { grid-template-columns: repeat(2,1fr); }
+  .valeurs-grid { grid-template-columns: repeat(2,1fr); }
+  .equipe-grid  { grid-template-columns: repeat(2,1fr); }
+  .actions-grid { grid-template-columns: 1fr; }
+  .signal-types { grid-template-columns: repeat(2,1fr); }
+  .innov-cat-grid   { grid-template-columns: 1fr; }
+  .innov-projets-grid{ grid-template-columns: 1fr; }
+  .footer-grid  { grid-template-columns: 1fr; }
+  .nav-mobile { display: flex; flex-direction: column; gap: 0; background: var(--ink-2); border-top: 1px solid rgba(255,255,255,.08); }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a { padding: 14px 2rem; font-family: var(--ff-cond); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-l); border-bottom: 1px solid rgba(255,255,255,.05); display: block; }
+  .nav-mobile a:hover, .nav-mobile a.active { color: var(--gold); background: rgba(201,146,42,.08); }
+  .display-xl   { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('accueil')" style="cursor:pointer">
+    <div class="nav-logo-mark">DIM</div>
+    <div class="nav-logo-text">
+      <strong>Dynamique Israël Mutombo</strong>
+      <span>Citoyens Éveillés · RDC</span>
+    </div>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('accueil')"      data-page="accueil">Accueil</a></li>
+    <li><a href="#" onclick="showPage('signalements')" data-page="signalements">Signaler</a></li>
+    <li><a href="#" onclick="showPage('actualite')"    data-page="actualite">Actualité</a></li>
+    <li><a href="#" onclick="showPage('innovation')"   data-page="innovation">Innovation</a></li>
+    <li><a href="#" onclick="showPage('apropos')"      data-page="apropos">À Propos</a></li>
+    <li><a href="#" onclick="showPage('contact')"      data-page="contact">Contact</a></li>
+  </ul>
+
+  <a href="#" class="nav-cta" onclick="showPage('signalements')">🚨 Signaler</a>
+  <button class="nav-burger" onclick="toggleMobile()">☰</button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav-mobile" id="mobileMenu" style="position:fixed;top:var(--nav-h);left:0;right:0;z-index:999;display:none;">
+  <a href="#" onclick="showPage('accueil');toggleMobile()"      data-page="accueil">🏠 Accueil</a>
+  <a href="#" onclick="showPage('signalements');toggleMobile()" data-page="signalements">🚨 Signaler un problème</a>
+  <a href="#" onclick="showPage('actualite');toggleMobile()"    data-page="actualite">📰 Actualité & Enquêtes</a>
+  <a href="#" onclick="showPage('innovation');toggleMobile()"   data-page="innovation">🚀 Innovation Jeunes</a>
+  <a href="#" onclick="showPage('apropos');toggleMobile()"      data-page="apropos">ℹ️ À Propos</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()"      data-page="contact">📞 Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE ACCUEIL
+═══════════════════════════════════════════════════════ -->
+<div class="page active" id="page-accueil">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-slogan-strip">
+        <span>☝</span>
+        <span>Unité · Résistance · Discipline · Loyauté · Engagement</span>
+      </div>
+      <h1 class="display-xl hero-title">
+        Éveiller<br/>
+        <em>la conscience</em><br/>
+        Congolaise
+      </h1>
+      <p class="hero-desc">
+        La Dynamique Israël Mutombo est un mouvement citoyen apolitique qui informe, 
+        dénonce et mobilise pour la vérité et la dignité du peuple congolais — 
+        à travers les 26 provinces de la RDC.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold btn-lg" onclick="showPage('signalements')">🚨 Signaler un problème</button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('actualite')">📰 Voir les enquêtes</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-val">26</span>
+          <span class="hero-stat-lbl">Provinces</span>
+        </div>
+        <div>
+          <span class="hero-stat-val">4</span>
+          <span class="hero-stat-lbl">Districts Kin.</span>
+        </div>
+        <div>
+          <span class="hero-stat-val">100%</span>
+          <span class="hero-stat-lbl">Apolitique</span>
+        </div>
+        <div>
+          <span class="hero-stat-val">∞</span>
+          <span class="hero-stat-lbl">Citoyens</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-map-visual">
+        <div class="hero-map-rdc">
+          <div class="hero-map-dots" id="mapDots"></div>
+          <div class="hero-map-inner">🇨🇩</div>
+        </div>
+        <div class="hero-province-pills" id="provincePills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anti-valeurs -->
+  <section class="antivaleurs">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem">
+        <p class="eyebrow">Nous combattons</p>
+        <h2 class="display-md text-cream">Les anti-valeurs qui nuisent à la RDC</h2>
+        <p class="lead" style="color:var(--gray-l);margin-top:.75rem">Notre engagement pour éradiquer ce qui nuit au peuple congolais</p>
+      </div>
+      <div class="av-grid">
+        <div class="av-item"><span class="av-icon">🔴</span><div class="av-name">Insécurité</div><div class="av-desc">Lutte contre le banditisme et toutes formes d'insécurité qui menacent les citoyens</div></div>
+        <div class="av-item"><span class="av-icon">🚌</span><div class="av-name">Abus Transport</div><div class="av-desc">Dénoncer le coût excessif et les abus des chauffeurs imposés aux passagers</div></div>
+        <div class="av-item"><span class="av-icon">🏛</span><div class="av-name">Corruption</div><div class="av-desc">Exposer la corruption et les tracasseries administratives imposées aux citoyens</div></div>
+        <div class="av-item"><span class="av-icon">⚠️</span><div class="av-name">Tribalisme</div><div class="av-desc">Combattre les divisions tribales et régionales qui fragmentent notre nation</div></div>
+        <div class="av-item"><span class="av-icon">😔</span><div class="av-name">Injustice</div><div class="av-desc">Défendre la dignité de chaque citoyen congolais face à toute forme d'injustice</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Actions -->
+  <section class="section" style="background:var(--cream)">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem">
+        <p class="eyebrow">Notre mission</p>
+        <h2 class="h2">Ce que nous faisons</h2>
+        <div class="divider-gold center"></div>
+      </div>
+      <div class="actions-grid">
+        <div class="action-card red">
+          <span class="action-icon">📡</span>
+          <div class="action-title">Informer</div>
+          <p class="action-desc">Diffuser des informations vérifiées et des enquêtes journalistiques sur les réalités de la RDC.</p>
+          <button class="btn btn-sm" style="background:var(--red);color:white;margin-top:auto" onclick="showPage('actualite')">Voir l'actualité →</button>
+        </div>
+        <div class="action-card gold">
+          <span class="action-icon">🔦</span>
+          <div class="action-title">Éclairer</div>
+          <p class="action-desc">Sensibiliser la population à rester éveillée et à comprendre les enjeux qui la concernent.</p>
+          <button class="btn btn-sm btn-gold" style="margin-top:auto" onclick="showPage('apropos')">Notre mission →</button>
+        </div>
+        <div class="action-card green">
+          <span class="action-icon">📢</span>
+          <div class="action-title">Dénoncer</div>
+          <p class="action-desc">Localiser et signaler les problèmes pour qu'ils trouvent des solutions urgentes et concrètes.</p>
+          <button class="btn btn-sm" style="background:var(--green);color:white;margin-top:auto" onclick="showPage('signalements')">Signaler →</button>
+        </div>
+        <div class="action-card blue">
+          <span class="action-icon">🤝</span>
+          <div class="action-title">Mobiliser</div>
+          <p class="action-desc">Rassembler les citoyens de toutes les provinces autour d'un idéal commun de paix et dignité.</p>
+          <button class="btn btn-sm" style="background:#1B5C8B;color:white;margin-top:auto" onclick="showPage('innovation')">Participer →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chiffres -->
+  <section class="chiffres">
+    <div class="container">
+      <div class="chiffres-grid">
+        <div><span class="chiffre-val">26</span><span class="chiffre-lbl">Provinces couvertes</span></div>
+        <div><span class="chiffre-val">4</span><span class="chiffre-lbl">Districts de Kinshasa</span></div>
+        <div><span class="chiffre-val">100+</span><span class="chiffre-lbl">Bénévoles actifs</span></div>
+        <div><span class="chiffre-val">∞</span><span class="chiffre-lbl">Engagement citoyen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="temoignages">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem">
+        <p class="eyebrow" style="color:var(--gold)">La parole aux membres</p>
+        <h2 class="display-md text-cream">Témoignages de terrain</h2>
+      </div>
+      <div class="grid-3">
+        <div class="temoignage-card">
+          <p class="temoignage-text">Grâce à la Dynamique, les abus des chauffeurs de bus dans ma commune ont été signalés et plusieurs ont été sanctionnés. C'est un vrai changement !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">M</div>
+            <div><div class="temoignage-name">Marie Kasongo</div><div class="temoignage-loc">📍 Funa, Kinshasa</div></div>
+          </div>
+        </div>
+        <div class="temoignage-card">
+          <p class="temoignage-text">La plateforme nous a permis de dénoncer un groupe de bandits dans notre quartier. La rapidité de la réponse nous a vraiment surpris. Merci Sango !</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">J</div>
+            <div><div class="temoignage-name">Jean-Paul Mwamba</div><div class="temoignage-loc">📍 Lubumbashi, Haut-Katanga</div></div>
+          </div>
+        </div>
+        <div class="temoignage-card">
+          <p class="temoignage-text">En tant que jeune, cette dynamique m'a donné un espace pour m'exprimer et agir. Mon projet d'application pour les taxis a été soutenu par toute la communauté.</p>
+          <div class="temoignage-author">
+            <div class="temoignage-avatar">A</div>
+            <div><div class="temoignage-name">Ange Muteba</div><div class="temoignage-loc">📍 Goma, Nord-Kivu</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA bottom -->
+  <section class="section" style="background:var(--ink-2)">
+    <div class="container text-center">
+      <p class="eyebrow">Rejoindre le mouvement</p>
+      <h2 class="display-md text-cream" style="margin:.75rem 0">Votre apport peut changer la RDC</h2>
+      <p style="color:var(--gray-l);margin-bottom:2rem;font-size:1.05rem">Chaque signalement, chaque dénonciation, chaque idée de jeune innovateur contribue à bâtir la RDC dont nous rêvons tous.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold btn-lg" onclick="showPage('signalements')">🚨 Signaler maintenant</button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('innovation')">🚀 Soumettre une innovation</button>
+        <button class="btn btn-dark btn-lg" onclick="showPage('contact')">📞 Nous contacter</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE SIGNALEMENTS
+═══════════════════════════════════════════════════════ -->
+<div class="page" id="page-signalements">
+  <section class="signal-hero">
+    <div class="container">
+      <p class="eyebrow" style="color:rgba(255,255,255,.7)">Plateforme citoyenne</p>
+      <h2 class="display-lg" style="color:white;margin:.5rem 0">Signaler un problème</h2>
+      <p style="color:rgba(255,255,255,.8);font-size:1.05rem;max-width:600px;margin:.5rem auto 0">Votre signalement est traité sous 24h par nos modérateurs provinciaux. Chaque voix compte pour changer la RDC.</p>
+    </div>
+  </section>
+
+  <section class="signal-form-section">
+    <div class="container">
+      <div class="signal-form-card">
+        <!-- Steps -->
+        <div class="signal-steps" id="signalSteps">
+          <div class="signal-step active" id="step-ind-1">
+            <div class="signal-step-num active">1</div>
+            <div class="signal-step-lbl">Type</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="signal-step" id="step-ind-2">
+            <div class="signal-step-num">2</div>
+            <div class="signal-step-lbl">Détails</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="signal-step" id="step-ind-3">
+            <div class="signal-step-num">3</div>
+            <div class="signal-step-lbl">Localisation</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="signal-step" id="step-ind-4">
+            <div class="signal-step-num">4</div>
+            <div class="signal-step-lbl">Envoi</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Type -->
+        <div id="signalStep1">
+          <h3 class="h3" style="margin-bottom:1.5rem">Quel type de problème ?</h3>
+          <div class="signal-types">
+            <div class="signal-type" onclick="selectSignalType(this,'insecurite')"><span>🔴</span><strong>Insécurité<br/>& Banditisme</strong></div>
+            <div class="signal-type" onclick="selectSignalType(this,'transport')"><span>🚌</span><strong>Transport<br/>& Abus</strong></div>
+            <div class="signal-type" onclick="selectSignalType(this,'corruption')"><span>🏛</span><strong>Corruption<br/>& Tracasseries</strong></div>
+            <div class="signal-type" onclick="selectSignalType(this,'tribalisme')"><span>⚠️</span><strong>Tribalisme<br/>& Discrimination</strong></div>
+            <div class="signal-type" onclick="selectSignalType(this,'infrastructure')"><span>🏚</span><strong>Infrastructure<br/>dégradée</strong></div>
+            <div class="signal-type" onclick="selectSignalType(this,'autre')"><span>📢</span><strong>Autre<br/>problème</strong></div>
+          </div>
+          <div style="text-align:right;margin-top:1.5rem">
+            <button class="btn btn-gold" onclick="nextSignalStep(2)">Continuer →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Details -->
+        <div id="signalStep2" style="display:none">
+          <h3 class="h3" style="margin-bottom:1.5rem">Décrivez le problème</h3>
+          <div class="form-group">
+            <label class="form-label">Description complète *</label>
+            <textarea class="form-textarea" id="signalDesc" style="min-height:160px" placeholder="Décrivez ce qui s'est passé, quand, les personnes impliquées, l'impact sur la population..."></textarea>
+            <p class="form-hint" id="signalDescCount">0 / 50 caractères minimum</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date et heure de l'incident</label>
+            <input class="form-input" type="datetime-local" id="signalDate" />
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+            <button class="btn btn-outline" onclick="nextSignalStep(1)">← Retour</button>
+            <button class="btn btn-gold" onclick="nextSignalStep(3)">Continuer →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Location -->
+        <div id="signalStep3" style="display:none">
+          <h3 class="h3" style="margin-bottom:1.5rem">Où cela s'est-il passé ?</h3>
+          <div class="grid-2" style="gap:1rem">
+            <div class="form-group">
+              <label class="form-label">Province *</label>
+              <select class="form-select" id="signalProvince">
+                <option value="">— Sélectionner —</option>
+                <option>Kinshasa</option><option>Kongo-Central</option><option>Kwango</option>
+                <option>Kwilu</option><option>Mai-Ndombe</option><option>Kasaï</option>
+                <option>Kasaï-Central</option><option>Kasaï-Oriental</option><option>Lomami</option>
+                <option>Sankuru</option><option>Maniema</option><option>Sud-Kivu</option>
+                <option>Nord-Kivu</option><option>Ituri</option><option>Haut-Uélé</option>
+                <option>Bas-Uélé</option><option>Tshopo</option><option>Mongala</option>
+                <option>Nord-Ubangi</option><option>Sud-Ubangi</option><option>Équateur</option>
+                <option>Tshuapa</option><option>Tanganika</option><option>Haut-Lomami</option>
+                <option>Lualaba</option><option>Haut-Katanga</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Commune / Quartier</label>
+              <input class="form-input" id="signalCommune" placeholder="Ex: Gombe, Masina..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse précise</label>
+            <input class="form-input" id="signalAdresse" placeholder="Avenue, rue, bâtiment..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre nom ou pseudonyme</label>
+            <input class="form-input" id="signalNom" placeholder="Anonyme si vous préférez" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact (email ou téléphone)</label>
+            <input class="form-input" id="signalContact" placeholder="Pour le suivi de votre signalement" />
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+            <button class="btn btn-outline" onclick="nextSignalStep(2)">← Retour</button>
+            <button class="btn btn-red btn-lg" onclick="submitSignalement()">🚨 Soumettre le signalement</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div id="signalStep4" style="display:none;text-align:center;padding:2rem 0">
+          <div style="font-size:4rem;margin-bottom:1rem">✅</div>
+          <h3 class="h3" style="color:var(--green);margin-bottom:.75rem">Signalement soumis !</h3>
+          <p style="color:var(--gray);margin-bottom:.5rem">Votre signalement a été transmis à notre équipe.</p>
+          <p style="font-weight:600;font-family:var(--ff-cond);color:var(--ink);font-size:1.1rem;margin-bottom:2rem" id="signalRef"></p>
+          <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:2rem">
+            <p style="font-size:0.875rem;color:var(--gray);line-height:1.6">
+              ⏱ <strong>Délai de traitement :</strong> 24h maximum<br/>
+              📍 Transmis au bureau provincial de <strong id="signalProvName"></strong><br/>
+              🔔 Vous serez notifié de l'avancement par email
+            </p>
+          </div>
+          <button class="btn btn-gold" onclick="resetSignalement()">📢 Faire un autre signalement</button>
+        </div>
+      </div>
+
+      <!-- Stats signalements -->
+      <div style="margin-top:3rem">
+        <h3 class="h3 text-center" style="margin-bottom:2rem">Signalements récents</h3>
+        <div class="grid-3" id="recentSignalements">
+          <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:.75rem"><span style="font-size:1.5rem">🔴</span><div><strong style="font-family:var(--ff-cond);font-size:0.9rem;text-transform:uppercase">Insécurité · Tshangu</strong><br/><span style="font-size:0.72rem;color:var(--gray)">Il y a 2 heures · Kinshasa</span></div></div><p style="font-size:0.83rem;color:var(--gray)">Groupe de bandits opérant dans le quartier Masina depuis 3 semaines, attaques nocturnes sur les commerçants...</p><div style="margin-top:.75rem"><span class="badge badge-gold">⏳ En cours</span></div></div>
+          <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:.75rem"><span style="font-size:1.5rem">🚌</span><div><strong style="font-family:var(--ff-cond);font-size:0.9rem;text-transform:uppercase">Transport · Lubumbashi</strong><br/><span style="font-size:0.72rem;color:var(--gray)">Hier · Haut-Katanga</span></div></div><p style="font-size:0.83rem;color:var(--gray)">Les chauffeurs de bus sur l'axe Katuba-Centre imposent des tarifs abusifs de 5 000 FC au lieu de 2 000 FC...</p><div style="margin-top:.75rem"><span class="badge badge-green">✅ Vérifié</span></div></div>
+          <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:.75rem"><span style="font-size:1.5rem">🏛</span><div><strong style="font-family:var(--ff-cond);font-size:0.9rem;text-transform:uppercase">Corruption · Goma</strong><br/><span style="font-size:0.72rem;color:var(--gray)">Il y a 3 jours · Nord-Kivu</span></div></div><p style="font-size:0.83rem;color:var(--gray)">Agents de la commune exigeant des pots-de-vin pour la délivrance de documents administratifs...</p><div style="margin-top:.75rem"><span class="badge badge-red">🔴 Urgent</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE ACTUALITÉ
+═══════════════════════════════════════════════════════ -->
+<div class="page" id="page-actualite">
+  <section class="actualite-hero">
+    <div class="container">
+      <p class="eyebrow">Informer · Éclairer · Dénoncer</p>
+      <h2 class="display-lg text-cream" style="margin:.5rem 0">Actualité & Enquêtes</h2>
+      <p style="color:var(--gray-l);font-size:1.05rem;max-width:600px">Les investigations de Sango (Israël Mutombo) et les publications officielles de la Dynamique.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream)">
+    <div class="container">
+      <!-- Filters -->
+      <div class="actu-filter-bar">
+        <button class="actu-filter active" onclick="filterActu(this,'tous')">Tous</button>
+        <button class="actu-filter" onclick="filterActu(this,'investigation')">🔍 Investigations</button>
+        <button class="actu-filter" onclick="filterActu(this,'alerte')">⚠️ Alertes</button>
+        <button class="actu-filter" onclick="filterActu(this,'securite')">🔴 Sécurité</button>
+        <button class="actu-filter" onclick="filterActu(this,'transport')">🚌 Transport</button>
+        <button class="actu-filter" onclick="filterActu(this,'corruption')">🏛 Corruption</button>
+      </div>
+
+      <!-- Articles grid -->
+      <div class="grid-3" id="actusGrid">
+        <div class="actu-card" data-cat="investigation">
+          <div class="actu-img">🔍</div>
+          <div class="actu-body">
+            <div class="actu-type">Investigation exclusive</div>
+            <h3 class="actu-title">Les réseaux de corruption dans les marchés publics de Kinshasa</h3>
+            <p class="actu-excerpt">Après 6 mois d'enquête, Sango révèle comment des fonctionnaires détournent systématiquement les marchés publics destinés à l'amélioration des infrastructures dans la capitale...</p>
+            <div class="actu-meta"><span>Israël Mutombo · 15 jan 2025</span><span class="badge badge-red">Exclusif</span></div>
+          </div>
+        </div>
+        <div class="actu-card" data-cat="transport">
+          <div class="actu-img">🚌</div>
+          <div class="actu-body">
+            <div class="actu-type">Transport · Alerte</div>
+            <h3 class="actu-title">Transport en commun : les prix triplent illégalement sur 14 lignes de Kinshasa</h3>
+            <p class="actu-excerpt">Notre équipe a documenté la hausse illégale des tarifs sur 14 lignes de bus à Kinshasa. Les chauffeurs violent les arrêtés officiels sans aucune sanction des autorités...</p>
+            <div class="actu-meta"><span>Équipe DIM · 20 jan 2025</span><span class="badge badge-gold">Enquête</span></div>
+          </div>
+        </div>
+        <div class="actu-card" data-cat="alerte">
+          <div class="actu-img">⚠️</div>
+          <div class="actu-body">
+            <div class="actu-type">Alerte urgente</div>
+            <h3 class="actu-title">Recrudescence des enlèvements à Tshangu : 8 cas en 2 semaines</h3>
+            <p class="actu-excerpt">La Dynamique signale une augmentation alarmante des enlèvements dans le district de Tshangu. Les habitants vivent dans la peur. Nos enquêteurs ont recueilli des témoignages...</p>
+            <div class="actu-meta"><span>Bureau Kinshasa · 22 jan 2025</span><span class="badge badge-red">🔴 Urgent</span></div>
+          </div>
+        </div>
+        <div class="actu-card" data-cat="corruption">
+          <div class="actu-img">🏛</div>
+          <div class="actu-body">
+            <div class="actu-type">Corruption · Nord-Kivu</div>
+            <h3 class="actu-title">Des agents communaux de Goma vendent des documents d'état civil</h3>
+            <p class="actu-excerpt">Des membres de la Dynamique ont filmé des agents communaux exigeant entre 50 et 200 dollars américains pour la délivrance de documents qui devraient être gratuits...</p>
+            <div class="actu-meta"><span>Bureau Nord-Kivu · 18 jan 2025</span><span class="badge badge-gold">Documenté</span></div>
+          </div>
+        </div>
+        <div class="actu-card" data-cat="securite">
+          <div class="actu-img">🔴</div>
+          <div class="actu-body">
+            <div class="actu-type">Sécurité · Haut-Katanga</div>
+            <h3 class="actu-title">Lubumbashi : un réseau de vol de motos démantelé grâce à nos signalements</h3>
+            <p class="actu-excerpt">Après 23 signalements reçus via notre plateforme, les autorités ont procédé à l'arrestation d'un réseau de 12 personnes impliquées dans le vol de motos-taxis à Lubumbashi...</p>
+            <div class="actu-meta"><span>Bureau Haut-Katanga · 10 jan 2025</span><span class="badge badge-green">✅ Résolu</span></div>
+          </div>
+        </div>
+        <div class="actu-card" data-cat="investigation">
+          <div class="actu-img">📊</div>
+          <div class="actu-body">
+            <div class="actu-type">Rapport annuel</div>
+            <h3 class="actu-title">Bilan 2024 : 1 247 signalements traités dans 18 des 26 provinces</h3>
+            <p class="actu-excerpt">La Dynamique publie son bilan annuel : 1 247 signalements reçus, 834 vérifiés, 421 résolus. Retour sur les actions marquantes de l'année dans chaque province...</p>
+            <div class="actu-meta"><span>Comité National · 1 jan 2025</span><span class="badge badge-dark">Rapport</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top:3rem">
+        <button class="btn btn-dark btn-lg">Charger plus d'articles</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE INNOVATION
+═══════════════════════════════════════════════════════ -->
+<div class="page" id="page-innovation">
+  <section class="innovation-hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--gold)">Jeunes innovateurs de la RDC</p>
+      <h2 class="display-lg text-cream" style="margin:.5rem 0 1rem">Hub d'Innovation</h2>
+      <p style="color:var(--gray-l);font-size:1.05rem;max-width:600px;margin-bottom:2rem">
+        La Dynamique soutient les jeunes créateurs congolais. Soumettez votre projet, 
+        recevez un mentorat et contribuez à bâtir la RDC de demain.
+      </p>
+      <button class="btn btn-gold btn-lg" onclick="openModal('modalSoumission')">
+        🚀 Soumettre mon projet d'innovation
+      </button>
+    </div>
+  </section>
+
+  <!-- Catégories -->
+  <section class="section-sm" style="background:var(--cream)">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:2.5rem">
+        <p class="eyebrow">Domaines d'innovation</p>
+        <h2 class="h2">Nous cherchons des idées dans tous les secteurs</h2>
+        <div class="divider-gold center"></div>
+      </div>
+      <div class="innov-cat-grid">
+        <div class="innov-cat-card"><div class="innov-cat-icon">📱</div><div class="innov-cat-title">Applications Citoyennes</div><p class="innov-cat-desc">Apps mobiles pour faciliter la vie quotidienne des Congolais : transport, services publics, commerce local.</p></div>
+        <div class="innov-cat-card"><div class="innov-cat-icon">🌾</div><div class="innov-cat-title">Agriculture & Alimentation</div><p class="innov-cat-desc">Solutions pour les agriculteurs, la sécurité alimentaire et la distribution des produits locaux.</p></div>
+        <div class="innov-cat-card"><div class="innov-cat-icon">☀️</div><div class="innov-cat-title">Énergie & Environnement</div><p class="innov-cat-desc">Projets d'énergie solaire, gestion des déchets et technologies vertes adaptées à la RDC.</p></div>
+        <div class="innov-cat-card"><div class="innov-cat-icon">🏥</div><div class="innov-cat-title">Santé & Bien-être</div><p class="innov-cat-desc">Innovations pour améliorer l'accès aux soins, la santé maternelle et la prévention des maladies.</p></div>
+        <div class="innov-cat-card"><div class="innov-cat-icon">📚</div><div class="innov-cat-title">Éducation & Formation</div><p class="innov-cat-desc">Outils d'apprentissage en ligne, formation professionnelle et accès au savoir pour tous.</p></div>
+        <div class="innov-cat-card"><div class="innov-cat-icon">💼</div><div class="innov-cat-title">Entrepreneuriat Local</div><p class="innov-cat-desc">Soutien aux PME, fintechs locales, plateformes de commerce et de services communautaires.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets soumis -->
+  <section class="section" style="background:var(--ink)">
+    <div class="container">
+      <div class="flex-between" style="margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">Projets de la communauté</p>
+          <h2 class="h2 text-cream">Innovations en vedette</h2>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('modalSoumission')">+ Soumettre mon projet</button>
+      </div>
+      <div class="innov-projets-grid" id="innovProjetsList">
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">📱</div>
+            <div><div class="innov-projet-title">TaxiConnect RDC</div><div class="innov-projet-author">Par Ange Muteba · Goma</div></div>
+          </div>
+          <p class="innov-projet-desc">Application de mise en relation entre passagers et conducteurs de taxis à Goma, avec système de tarification fixe pour éviter les abus.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 47 votes</div><span class="badge badge-gold">⭐ Mis en avant</span></div>
+        </div>
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">☀️</div>
+            <div><div class="innov-projet-title">SolarKit Communautaire</div><div class="innov-projet-author">Par Patrick Kalala · Lubumbashi</div></div>
+          </div>
+          <p class="innov-projet-desc">Kit solaire abordable pour alimenter des quartiers entiers. Modèle coopératif où les bénéfices sont réinvestis dans la communauté locale.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 38 votes</div><span class="badge badge-green">✅ Validé</span></div>
+        </div>
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">📚</div>
+            <div><div class="innov-projet-title">École Numérique RDC</div><div class="innov-projet-author">Par Grace Lumumba · Kinshasa</div></div>
+          </div>
+          <p class="innov-projet-desc">Plateforme d'apprentissage en ligne en lingala, swahili et français, avec cours adaptés aux réalités congolaises pour les zones rurales.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 52 votes</div><span class="badge badge-gold">⭐ Coup de cœur</span></div>
+        </div>
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">🌾</div>
+            <div><div class="innov-projet-title">AgroCongo Market</div><div class="innov-projet-author">Par Bernadette Mbeki · Kisangani</div></div>
+          </div>
+          <p class="innov-projet-desc">Plateforme de vente directe entre agriculteurs et acheteurs dans les villes. Élimine les intermédiaires et augmente les revenus des producteurs ruraux.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 29 votes</div><span class="badge badge-dark">En cours</span></div>
+        </div>
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">🏥</div>
+            <div><div class="innov-projet-title">MamaSanté</div><div class="innov-projet-author">Par Christine Diallo · Matadi</div></div>
+          </div>
+          <p class="innov-projet-desc">Application de suivi de grossesse et consultation santé maternelle à distance pour les zones rurales mal desservies par les centres de santé.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 61 votes</div><span class="badge badge-gold">⭐ Mis en avant</span></div>
+        </div>
+        <div class="innov-projet-card">
+          <div class="innov-projet-header">
+            <div class="innov-projet-icon">💳</div>
+            <div><div class="innov-projet-title">CongoPay Local</div><div class="innov-projet-author">Par Richard Ilunga · Mbuji-Mayi</div></div>
+          </div>
+          <p class="innov-projet-desc">Solution de paiement mobile adaptée aux réalités locales congolaises, fonctionnant même sans connexion internet dans les zones enclavées.</p>
+          <div class="innov-projet-footer"><div class="innov-votes">👍 44 votes</div><span class="badge badge-green">✅ Validé</span></div>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top:3rem">
+        <button class="btn btn-gold btn-lg" onclick="openModal('modalSoumission')">🚀 Soumettre votre innovation</button>
+        <p style="color:var(--gray-l);font-size:0.83rem;margin-top:.75rem">Les projets validés sont mis en avant et bénéficient du soutien de la Dynamique</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why submit -->
+  <section class="section" style="background:var(--cream)">
+    <div class="container">
+      <div class="grid-2" style="gap:60px;align-items:center">
+        <div>
+          <p class="eyebrow">Pourquoi soumettre ?</p>
+          <h2 class="display-md" style="margin:.75rem 0 1.5rem">Ce que vous gagnez</h2>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div class="valeur-item"><span>🌟</span><strong>Visibilité nationale</strong><span style="font-size:0.83rem;color:var(--gray)"> — Votre projet présenté aux 26 provinces</span></div>
+            <div class="valeur-item"><span>🤝</span><strong>Mentorat technique</strong><span style="font-size:0.83rem;color:var(--gray)"> — Accompagnement par l'équipe de la Dynamique</span></div>
+            <div class="valeur-item"><span>🏆</span><strong>Badge Innovateur</strong><span style="font-size:0.83rem;color:var(--gray)"> — Reconnaissance officielle de la Dynamique</span></div>
+            <div class="valeur-item"><span>📢</span><strong>Publication officielle</strong><span style="font-size:0.83rem;color:var(--gray)"> — Article dans le fil d'actualité de la Dynamique</span></div>
+            <div class="valeur-item"><span>🚀</span><strong>Mise en réseau</strong><span style="font-size:0.83rem;color:var(--gray)"> — Connexion avec d'autres innovateurs de toute la RDC</span></div>
+          </div>
+          <button class="btn btn-gold btn-lg" style="margin-top:2rem" onclick="openModal('modalSoumission')">Soumettre mon projet →</button>
+        </div>
+        <div style="background:var(--ink);border-radius:var(--r-xl);padding:2.5rem;color:var(--cream)">
+          <h3 class="h3 text-gold" style="margin-bottom:1.5rem">Critères de sélection</h3>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;gap:10px"><span style="color:var(--gold);font-size:1.2rem">✓</span><div><strong style="font-family:var(--ff-cond)">Impact citoyen</strong><p style="font-size:0.83rem;color:var(--gray-l);margin-top:3px">Le projet améliore la vie quotidienne des Congolais</p></div></div>
+            <div style="display:flex;gap:10px"><span style="color:var(--gold);font-size:1.2rem">✓</span><div><strong style="font-family:var(--ff-cond)">Faisabilité locale</strong><p style="font-size:0.83rem;color:var(--gray-l);margin-top:3px">Adapté aux réalités économiques et techniques de la RDC</p></div></div>
+            <div style="display:flex;gap:10px"><span style="color:var(--gold);font-size:1.2rem">✓</span><div><strong style="font-family:var(--ff-cond)">Originalité</strong><p style="font-size:0.83rem;color:var(--gray-l);margin-top:3px">Approche nouvelle ou amélioration significative de l'existant</p></div></div>
+            <div style="display:flex;gap:10px"><span style="color:var(--gold);font-size:1.2rem">✓</span><div><strong style="font-family:var(--ff-cond)">Valeurs DIM</strong><p style="font-size:0.83rem;color:var(--gray-l);margin-top:3px">Aligné avec la mission citoyenne de la Dynamique</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE À PROPOS
+═══════════════════════════════════════════════════════ -->
+<div class="page" id="page-apropos">
+  <section class="apropos-hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--gold)">Notre identité</p>
+      <h2 class="display-lg text-cream" style="margin:.5rem 0">À Propos de la Dynamique</h2>
+      <p style="color:var(--gray-l);font-size:1.05rem;max-width:600px">Mouvement citoyen volontaire, apolitique, aconfessionnel et transrégional — né de la vision d'Israël Mutombo, dit Sango.</p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section-sm" style="background:var(--cream)">
+    <div class="container">
+      <div class="mission-box">
+        <div style="max-width:700px">
+          <p class="eyebrow" style="color:var(--ink-3)">Notre mission</p>
+          <h3 style="font-family:var(--ff-display);font-size:1.8rem;font-weight:700;color:var(--ink);margin:.5rem 0 1rem">Informer · Éclairer · Dénoncer · Mobiliser · Protéger</h3>
+          <p style="color:var(--ink-3);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem">
+            Notre action vise à informer, éclairer, dénoncer, localiser les problèmes afin qu'ils trouvent des solutions urgentes, et à encourager des solutions pour que la population vive dans la paix et dans la dignité.
+          </p>
+          <p style="font-family:var(--ff-display);font-style:italic;font-size:1.05rem;color:var(--ink-3)">
+            « Votre apport, notre apport — peut être une solution et un changement pour notre pays. »
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About split -->
+  <section class="section">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-img-block">
+          <div class="about-img-bg">
+            <div>
+              <div class="about-flag text-center">🇨🇩</div>
+              <p style="font-family:var(--ff-display);font-style:italic;color:var(--gold);font-size:1.2rem;text-align:center;margin-top:1rem">Unité · Résistance<br/>Discipline · Loyauté<br/>Engagement ☝</p>
+            </div>
+          </div>
+          <div class="about-badge-float">
+            <span class="about-badge-num">26</span>
+            <span class="about-badge-txt">Provinces RDC</span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Notre histoire</p>
+          <h2 class="display-md" style="margin:.75rem 0 1.5rem">Un journaliste, une vision,<br/>un mouvement citoyen</h2>
+          <p style="color:var(--gray);line-height:1.75;margin-bottom:1rem">
+            La Dynamique Israël Mutombo est née de la volonté d'un journaliste d'investigation engagé, <strong style="color:var(--ink)">Israël Mutombo</strong>, dit <strong style="color:var(--gold)">Sango</strong>, de défendre la vérité et de sensibiliser la population congolaise à rester éveillée face aux injustices.
+          </p>
+          <p style="color:var(--gray);line-height:1.75;margin-bottom:1.5rem">
+            Ce n'est pas un parti politique, ce n'est pas une organisation religieuse, et ce n'est pas un mouvement régional. C'est une <strong style="color:var(--ink)">dynamique de jeunes volontaires</strong> qui croient que chaque citoyen a le pouvoir de changer les choses.
+          </p>
+          <div class="valeurs-list">
+            <div class="valeur-item"><span>🏛</span><strong>Non politique</strong></div>
+            <div class="valeur-item"><span>🕊</span><strong>Non religieux</strong></div>
+            <div class="valeur-item"><span>🌍</span><strong>Non régional — Pour tous les Congolais</strong></div>
+            <div class="valeur-item"><span>💪</span><strong>Mouvement de jeunes volontaires</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section style="background:var(--cream)">
+    <div class="container" style="padding:60px 2rem 0">
+      <div class="text-center" style="margin-bottom:2rem">
+        <p class="eyebrow">Nos 5 valeurs fondatrices</p>
+        <h2 class="h2">Le socle de la Dynamique</h2>
+      </div>
+    </div>
+    <div class="valeurs-grid">
+      <div class="valeur-box"><div class="valeur-box-icon">🤝</div><div class="valeur-box-title">Unité</div><p class="valeur-box-desc">Rassembler tous les Congolais au-delà des tribus, régions et religions</p></div>
+      <div class="valeur-box"><div class="valeur-box-icon">✊</div><div class="valeur-box-title">Résistance</div><p class="valeur-box-desc">Résister à l'injustice, aux abus et à toutes les anti-valeurs qui nuisent à la RDC</p></div>
+      <div class="valeur-box"><div class="valeur-box-icon">⚖️</div><div class="valeur-box-title">Discipline</div><p class="valeur-box-desc">Agir avec méthode, rigueur et dans le respect des valeurs citoyennes</p></div>
+      <div class="valeur-box"><div class="valeur-box-icon">❤️</div><div class="valeur-box-title">Loyauté</div><p class="valeur-box-desc">Fidélité absolue à la mission, à la vérité et aux citoyens que nous servons</p></div>
+      <div class="valeur-box"><div class="valeur-box-icon">🔥</div><div class="valeur-box-title">Engagement</div><p class="valeur-box-desc">Un engagement total et sans faille pour le changement durable en RDC ☝</p></div>
+    </div>
+  </section>
+
+  <!-- Équipe -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:2.5rem">
+        <p class="eyebrow">Nos leaders</p>
+        <h2 class="h2">L'équipe de la Dynamique</h2>
+        <div class="divider-gold center"></div>
+      </div>
+      <div class="equipe-grid">
+        <div class="equipe-card">
+          <div class="equipe-avatar">🎙</div>
+          <div class="equipe-name">Israël Mutombo</div>
+          <div class="equipe-role">Autorité de référence · Sango</div>
+          <p class="equipe-province">Journaliste d'investigation · RDC</p>
+          <p style="font-size:0.78rem;color:var(--gray);margin-top:.5rem;line-height:1.5">Journaliste engagé dans la défense de la vérité et la sensibilisation citoyenne en RDC.</p>
+        </div>
+        <div class="equipe-card">
+          <div class="equipe-avatar">🏛</div>
+          <div class="equipe-name">Comité National</div>
+          <div class="equipe-role">Direction suprême</div>
+          <p class="equipe-province">Kinshasa · RDC</p>
+          <p style="font-size:0.78rem;color:var(--gray);margin-top:.5rem;line-height:1.5">Orientation stratégique et supervision des 26 bureaux provinciaux.</p>
+        </div>
+        <div class="equipe-card">
+          <div class="equipe-avatar">🗺️</div>
+          <div class="equipe-name">Bureaux Provinciaux</div>
+          <div class="equipe-role">Coordinateurs régionaux</div>
+          <p class="equipe-province">26 Provinces · RDC</p>
+          <p style="font-size:0.78rem;color:var(--gray);margin-top:.5rem;line-height:1.5">Un modérateur et coordinateur dans chacune des 26 provinces de la RDC.</p>
+        </div>
+        <div class="equipe-card">
+          <div class="equipe-avatar">🏙</div>
+          <div class="equipe-name">Districts Kinshasa</div>
+          <div class="equipe-role">Modérateurs de terrain</div>
+          <p class="equipe-province">Lukunga · Funa · Mont-Amba · Tshangu</p>
+          <p style="font-size:0.78rem;color:var(--gray);margin-top:.5rem;line-height:1.5">Opérations locales dans les 4 districts de la capitale nationale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section-sm" style="background:var(--ink)">
+    <div class="container text-center">
+      <p class="eyebrow" style="color:var(--gold)">Notre engagement</p>
+      <h2 class="display-md text-cream" style="margin:.5rem 0 1.5rem">Vive Israël Mutombo — Autorité de référence !<br/>Vive la Dynamique ! Vive le Comité National !</h2>
+      <p style="color:var(--gray-l);font-size:1.05rem;font-family:var(--ff-display);font-style:italic">« Unité · Résistance · Discipline · Loyauté · Engagement ☝ »</p>
+      <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold btn-lg" onclick="showPage('signalements')">🚨 Rejoindre le mouvement</button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('contact')">📞 Nous contacter</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE CONTACT
+═══════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="contact-hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--gold)">Nous contacter</p>
+      <h2 class="display-lg text-cream" style="margin:.5rem 0">Prenez contact</h2>
+      <p style="color:var(--gray-l);font-size:1.05rem">Notre équipe répond dans les 24 heures.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream)">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Infos -->
+        <div>
+          <h3 class="h3" style="margin-bottom:1.5rem">Nos coordonnées</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div><span class="contact-info-label">Siège · Comité National</span><span class="contact-info-val">Kinshasa, République Démocratique du Congo</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div><span class="contact-info-label">Email</span><span class="contact-info-val">contact@dynamique-im.cd</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div><span class="contact-info-label">Téléphone</span><span class="contact-info-val">+243 8XX XXX XXXX</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🌍</div>
+            <div><span class="contact-info-label">Bureaux provinciaux</span><span class="contact-info-val">26 provinces + 4 districts de Kinshasa</span></div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-link" title="Facebook">f</a>
+            <a href="#" class="social-link" title="WhatsApp">📱</a>
+            <a href="#" class="social-link" title="Telegram">✈</a>
+            <a href="#" class="social-link" title="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" title="YouTube">▶</a>
+          </div>
+
+          <div style="margin-top:2rem;background:var(--ink);border-radius:var(--r-xl);padding:1.5rem;border-left:4px solid var(--gold)">
+            <p style="font-family:var(--ff-cond);font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:.5rem">Urgence · Signalement</p>
+            <p style="font-size:0.85rem;color:var(--gray-l);line-height:1.6">Pour signaler un incident urgent, utilisez directement notre formulaire de signalement disponible 24h/24.</p>
+            <button class="btn btn-red btn-sm" style="margin-top:1rem" onclick="showPage('signalements')">🚨 Signaler maintenant</button>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div>
+          <div class="card" style="box-shadow:0 4px 32px rgba(0,0,0,.08)">
+            <h3 class="h3" style="margin-bottom:1.5rem">Envoyez-nous un message</h3>
+            <div class="grid-2" style="gap:1rem">
+              <div class="form-group">
+                <label class="form-label">Prénom & Nom *</label>
+                <input class="form-input" id="contactNom" placeholder="Votre nom complet" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input class="form-input" type="email" id="contactEmail" placeholder="votre@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Province</label>
+              <select class="form-select" id="contactProvince">
+                <option value="">— Votre province —</option>
+                <option>Kinshasa</option><option>Kongo-Central</option><option>Nord-Kivu</option>
+                <option>Sud-Kivu</option><option>Haut-Katanga</option><option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Objet *</label>
+              <select class="form-select" id="contactObjet">
+                <option value="">— Sélectionner l'objet —</option>
+                <option>Rejoindre la Dynamique</option>
+                <option>Signalement urgent</option>
+                <option>Proposition de partenariat</option>
+                <option>Innovation / Projet</option>
+                <option>Question générale</option>
+                <option>Médias / Presse</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message *</label>
+              <textarea class="form-textarea" id="contactMessage" placeholder="Écrivez votre message ici..."></textarea>
+            </div>
+            <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center" onclick="submitContact()">
+              📨 Envoyer le message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-logo">DIM</div>
+          <div>
+            <strong style="font-family:var(--ff-cond);font-size:0.9rem;color:var(--cream)">Dynamique Israël Mutombo</strong><br/>
+            <span style="font-size:0.7rem;color:var(--gold)">Citoyens Éveillés de la RDC</span>
+          </div>
+        </div>
+        <p class="footer-desc">Mouvement citoyen apolitique, aconfessionnel et transrégional qui informe, dénonce et mobilise pour la vérité et la dignité du peuple congolais dans les 26 provinces de la RDC.</p>
+        <p class="footer-slogan">"Unité · Résistance · Discipline · Loyauté · Engagement ☝"</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('accueil')">Accueil</a></li>
+          <li><a href="#" onclick="showPage('signalements')">Signaler un problème</a></li>
+          <li><a href="#" onclick="showPage('actualite')">Actualité & Enquêtes</a></li>
+          <li><a href="#" onclick="showPage('innovation')">Innovation Jeunes</a></li>
+          <li><a href="#" onclick="showPage('apropos')">À Propos</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Anti-valeurs combattues</div>
+        <ul class="footer-links">
+          <li><a href="#">🔴 Insécurité & Banditisme</a></li>
+          <li><a href="#">🚌 Abus dans le transport</a></li>
+          <li><a href="#">🏛 Corruption</a></li>
+          <li><a href="#">⚠️ Tribalisme</a></li>
+          <li><a href="#">😔 Injustice</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Rester informé</div>
+        <p style="font-size:0.82rem;color:var(--gray-l);margin-bottom:1rem;line-height:1.5">Recevez les alertes et enquêtes directement dans votre boîte email.</p>
+        <div style="display:flex;gap:0">
+          <input class="form-input" id="newsletterEmail" placeholder="Votre email" style="border-radius:var(--r-md) 0 0 var(--r-md);border-right:0" />
+          <button class="btn btn-gold" style="border-radius:0 var(--r-md) var(--r-md) 0;white-space:nowrap" onclick="subscribeNewsletter()">S'abonner</button>
+        </div>
+        <div class="social-links" style="margin-top:1rem">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">📱</a>
+          <a href="#" class="social-link">✈</a>
+          <a href="#" class="social-link">𝕏</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Dynamique Israël Mutombo · République Démocratique du Congo</div>
+      <div class="footer-mission">Non politique · Non religieux · Non régional</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL — SOUMISSION INNOVATION
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalSoumission">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🚀 Soumettre mon projet d'innovation</h3>
+      <span class="modal-close-btn" onclick="closeModal('modalSoumission')">✕</span>
+    </div>
+    <div class="modal-body">
+
+      <!-- Progress steps -->
+      <div class="innov-submit-steps" id="innovStepsBar">
+        <div class="innov-submit-step active" id="is1"></div>
+        <div class="innov-submit-step" id="is2"></div>
+        <div class="innov-submit-step" id="is3"></div>
+      </div>
+
+      <!-- Step 1 — Identité -->
+      <div id="innovFormStep1">
+        <h4 style="font-family:var(--ff-cond);font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:1.25rem">Étape 1 — Votre identité</h4>
+        <div class="grid-2" style="gap:1rem">
+          <div class="form-group">
+            <label class="form-label">Prénom & Nom *</label>
+            <input class="form-input" id="innovNom" placeholder="Votre nom complet" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input class="form-input" type="email" id="innovEmail" placeholder="votre@email.com" />
+          </div>
+        </div>
+        <div class="grid-2" style="gap:1rem">
+          <div class="form-group">
+            <label class="form-label">Province *</label>
+            <select class="form-select" id="innovProvince">
+              <option value="">— Votre province —</option>
+              <option>Kinshasa</option><option>Kongo-Central</option><option>Nord-Kivu</option>
+              <option>Sud-Kivu</option><option>Haut-Katanga</option><option>Ituri</option>
+              <option>Lualaba</option><option>Kasaï-Oriental</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input class="form-input" id="innovTel" placeholder="+243 8X XXX XXXX" />
+          </div>
+        </div>
+        <div style="text-align:right;margin-top:.5rem">
+          <button class="btn btn-gold" onclick="innovNextStep(2)">Étape suivante →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 — Projet -->
+      <div id="innovFormStep2" style="display:none">
+        <h4 style="font-family:var(--ff-cond);font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:1.25rem">Étape 2 — Votre projet</h4>
+        <div class="form-group">
+          <label class="form-label">Titre du projet *</label>
+          <input class="form-input" id="innovTitre" placeholder="Un titre court et percutant" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catégorie *</label>
+          <div class="innov-cat-pills" id="innovCatPills">
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'apps')">📱 Applications</button>
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'agriculture')">🌾 Agriculture</button>
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'energie')">☀️ Énergie</button>
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'sante')">🏥 Santé</button>
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'education')">📚 Éducation</button>
+            <button class="innov-cat-pill" onclick="selectInnovCat(this,'entrepreneuriat')">💼 Entrepreneuriat</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description du projet * <span style="color:var(--gray);font-weight:400">(min 50 caractères)</span></label>
+          <textarea class="form-textarea" id="innovDesc" placeholder="Décrivez votre innovation : quel problème résout-elle ? Comment fonctionne-t-elle ? Quel est son impact pour les Congolais ?" style="min-height:120px"></textarea>
+          <p class="form-hint" id="innovDescCount">0 caractères</p>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <button class="btn btn-outline" onclick="innovNextStep(1)">← Retour</button>
+          <button class="btn btn-gold" onclick="innovNextStep(3)">Étape suivante →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 — Finaliser -->
+      <div id="innovFormStep3" style="display:none">
+        <h4 style="font-family:var(--ff-cond);font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:1.25rem">Étape 3 — Finalisation</h4>
+        <div class="form-group">
+          <label class="form-label">Lien du projet <span style="color:var(--gray);font-weight:400">(optionnel)</span></label>
+          <input class="form-input" type="url" id="innovUrl" placeholder="https://github.com/... ou https://mon-projet.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stade de développement</label>
+          <select class="form-select" id="innovStade">
+            <option>Idée conceptuelle</option>
+            <option>Prototype / Maquette</option>
+            <option>MVP fonctionnel</option>
+            <option>Produit lancé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Besoin de soutien</label>
+          <select class="form-select" id="innovBesoin">
+            <option>Mentorat technique</option>
+            <option>Financement</option>
+            <option>Visibilité & réseau</option>
+            <option>Partenaires locaux</option>
+            <option>Tout type de soutien</option>
+          </select>
+        </div>
+
+        <div style="background:var(--gold-pale);border:1.5px solid var(--gold);border-radius:var(--r-md);padding:1rem;margin-bottom:1.25rem;font-size:0.83rem;color:var(--ink-3);line-height:1.6">
+          🏆 <strong>Badge Innovateur :</strong> Les projets validés par l'équipe reçoivent le badge officiel "Innovateur" de la Dynamique, une mise en avant nationale et un accompagnement personnalisé.
+        </div>
+
+        <div style="display:flex;justify-content:space-between">
+          <button class="btn btn-outline" onclick="innovNextStep(2)">← Retour</button>
+          <button class="btn btn-gold btn-lg" onclick="submitInnovation()">🚀 Soumettre mon projet</button>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div id="innovFormDone" style="display:none;text-align:center;padding:2rem 0">
+        <div style="font-size:4rem;margin-bottom:1rem">🚀</div>
+        <h3 style="font-family:var(--ff-cond);font-size:1.3rem;font-weight:800;color:var(--green);margin-bottom:.75rem;text-transform:uppercase">Projet soumis avec succès !</h3>
+        <p style="color:var(--gray);margin-bottom:.5rem">Votre projet a été transmis à l'équipe de la Dynamique.</p>
+        <p style="font-weight:600;font-family:var(--ff-cond);color:var(--ink);font-size:1rem;margin-bottom:2rem" id="innovRef"></p>
+        <div style="background:var(--cream);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:2rem;text-align:left">
+          <p style="font-size:0.875rem;color:var(--gray);line-height:1.7">
+            📬 <strong>Prochaines étapes :</strong><br/>
+            1. Notre équipe examine votre projet sous <strong>48h</strong><br/>
+            2. Vous recevrez une réponse par email<br/>
+            3. Si validé → mise en avant nationale + badge Innovateur 🏆
+          </p>
+        </div>
+        <button class="btn btn-gold" onclick="closeModal('modalSoumission');resetInnovForm()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+// ── Page system ──────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id)?.classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (window.innerWidth < 768) document.getElementById('mobileMenu').style.display = 'none';
+}
+
+function toggleMobile() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'none' ? 'flex' : 'none';
+  m.style.flexDirection = 'column';
+}
+
+// ── Toast ────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Modal ────────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+});
+
+// ── Hero map dots ─────────────────────────────────────────
+const provinces = ['Kinshasa','Nord-Kivu','Sud-Kivu','Haut-Katanga','Lualaba','Kasaï','Équateur','Tshopo','Ituri','Maniema'];
+const pills = document.getElementById('provincePills');
+if (pills) {
+  provinces.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'province-pill' + (i < 3 ? ' active' : '');
+    el.textContent = p;
+    pills.appendChild(el);
+  });
+}
+
+// Animated dots around circle
+const dotsContainer = document.getElementById('mapDots');
+if (dotsContainer) {
+  [0, 60, 120, 180, 240, 300].forEach((angle, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'hero-map-dot';
+    const r = 150, rad = (angle * Math.PI) / 180;
+    dot.style.left = (r + r * Math.cos(rad) - 4) + 'px';
+    dot.style.top  = (r + r * Math.sin(rad) - 4) + 'px';
+    dot.style.animationDelay = (i * 0.3) + 's';
+    dotsContainer.appendChild(dot);
+  });
+}
+
+// ── Signalement form ──────────────────────────────────────
+let currentSignalType = '';
+let currentSignalStep = 1;
+
+function selectSignalType(el, type) {
+  document.querySelectorAll('.signal-type').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  currentSignalType = type;
+}
+
+function nextSignalStep(step) {
+  if (step === 2 && !currentSignalType) { showToast('Sélectionnez un type d\'incident', 'error'); return; }
+  if (step === 3) {
+    const desc = document.getElementById('signalDesc')?.value || '';
+    if (desc.length < 50) { showToast('Description trop courte (minimum 50 caractères)', 'error'); return; }
+  }
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('signalStep' + i);
+    if (el) el.style.display = i === step ? 'block' : 'none';
+  }
+  currentSignalStep = step;
+  updateSignalStepsUI(step);
+  document.getElementById('signalDesc')?.addEventListener('input', e => {
+    const c = document.getElementById('signalDescCount');
+    if (c) c.textContent = e.target.value.length + ' / 50 caractères minimum';
+    c.style.color = e.target.value.length >= 50 ? 'var(--green)' : 'var(--gray)';
+  });
+}
+
+function updateSignalStepsUI(step) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('step-ind-' + i);
+    if (!el) continue;
+    const num = el.querySelector('.signal-step-num');
+    el.classList.remove('active','done');
+    if (i < step)  { el.classList.add('done');   num.textContent = '✓'; num.className = 'signal-step-num done'; }
+    if (i === step){ el.classList.add('active');  num.className = 'signal-step-num active'; }
+    if (i > step)  { num.textContent = i;         num.className = 'signal-step-num'; }
+  }
+}
+
+function submitSignalement() {
+  const prov = document.getElementById('signalProvince')?.value || '';
+  if (!prov) { showToast('Sélectionnez votre province', 'error'); return; }
+  const ref = 'DIM-' + Date.now().toString().slice(-6);
+  document.getElementById('signalRef').textContent = 'Référence : ' + ref;
+  document.getElementById('signalProvName').textContent = prov;
+  nextSignalStep(4);
+  showToast('✅ Signalement ' + ref + ' soumis avec succès !', 'success');
+}
+
+function resetSignalement() {
+  currentSignalType = '';
+  currentSignalStep = 1;
+  document.querySelectorAll('.signal-type').forEach(e => e.classList.remove('selected'));
+  if (document.getElementById('signalDesc')) document.getElementById('signalDesc').value = '';
+  if (document.getElementById('signalProvince')) document.getElementById('signalProvince').value = '';
+  nextSignalStep(1);
+  updateSignalStepsUI(1);
+}
+
+// ── Actualité filters ─────────────────────────────────────
+function filterActu(btn, cat) {
+  document.querySelectorAll('.actu-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.actu-card').forEach(c => {
+    c.style.display = (cat === 'tous' || c.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ── Contact form ──────────────────────────────────────────
+function submitContact() {
+  const nom  = document.getElementById('contactNom')?.value.trim()  || '';
+  const mail = document.getElementById('contactEmail')?.value.trim()|| '';
+  const msg  = document.getElementById('contactMessage')?.value.trim()|| '';
+  if (!nom || !mail || !msg) { showToast('Veuillez remplir tous les champs obligatoires', 'error'); return; }
+  showToast('📨 Message envoyé ! Nous répondons sous 24h.', 'success');
+  ['contactNom','contactEmail','contactMessage','contactProvince','contactObjet']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+}
+
+// ── Newsletter ────────────────────────────────────────────
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail')?.value.trim() || '';
+  if (!email || !email.includes('@')) { showToast('Entrez un email valide', 'error'); return; }
+  showToast('✅ ' + email + ' abonné aux alertes de la Dynamique !', 'success');
+  document.getElementById('newsletterEmail').value = '';
+}
+
+// ── Innovation form (modal) ───────────────────────────────
+let innovCat = '';
+let innovStep = 1;
+
+function innovNextStep(step) {
+  if (step === 2) {
+    const nom = document.getElementById('innovNom')?.value.trim() || '';
+    const email = document.getElementById('innovEmail')?.value.trim() || '';
+    const prov = document.getElementById('innovProvince')?.value || '';
+    if (!nom || !email || !prov) { showToast('Remplissez tous les champs obligatoires', 'error'); return; }
+  }
+  if (step === 3) {
+    const titre = document.getElementById('innovTitre')?.value.trim() || '';
+    const desc  = document.getElementById('innovDesc')?.value.trim() || '';
+    if (!titre) { showToast('Donnez un titre à votre projet', 'error'); return; }
+    if (desc.length < 50) { showToast('Description trop courte (min 50 caractères)', 'error'); return; }
+    if (!innovCat) { showToast('Sélectionnez une catégorie', 'error'); return; }
+  }
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('innovFormStep' + i);
+    if (el) el.style.display = i === step ? 'block' : 'none';
+  }
+  const bar = document.getElementById('innovStepsBar');
+  if (bar) bar.querySelectorAll('.innov-submit-step').forEach((s, i) => {
+    s.className = 'innov-submit-step' + (i + 1 < step ? ' done' : i + 1 === step ? ' active' : '');
+  });
+  innovStep = step;
+}
+
+function selectInnovCat(el, cat) {
+  document.querySelectorAll('.innov-cat-pill').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  innovCat = cat;
+}
+
+document.getElementById('innovDesc')?.addEventListener('input', e => {
+  const c = document.getElementById('innovDescCount');
+  if (c) { c.textContent = e.target.value.length + ' caractères'; c.style.color = e.target.value.length >= 50 ? 'var(--green)' : 'var(--gray)'; }
+});
+
+function submitInnovation() {
+  const ref = 'INNOV-' + Date.now().toString().slice(-6);
+  document.getElementById('innovRef').textContent = 'Référence : ' + ref;
+  document.getElementById('innovFormStep3').style.display = 'none';
+  document.getElementById('innovFormDone').style.display  = 'block';
+  showToast('🚀 Projet ' + ref + ' soumis ! Bravo pour votre initiative !', 'success');
+  // Add to list
+  addInnovToList(document.getElementById('innovTitre')?.value || 'Projet innovant',
+    document.getElementById('innovNom')?.value || 'Anonyme',
+    document.getElementById('innovProvince')?.value || 'RDC',
+    document.getElementById('innovDesc')?.value || '');
+}
+
+function addInnovToList(titre, auteur, province, desc) {
+  const grid = document.getElementById('innovProjetsList');
+  if (!grid) return;
+  const card = document.createElement('div');
+  card.className = 'innov-projet-card';
+  card.innerHTML = `
+    <div class="innov-projet-header">
+      <div class="innov-projet-icon">💡</div>
+      <div><div class="innov-projet-title">${titre}</div><div class="innov-projet-author">Par ${auteur} · ${province}</div></div>
+    </div>
+    <p class="innov-projet-desc">${desc.slice(0, 150)}${desc.length > 150 ? '…' : ''}</p>
+    <div class="innov-projet-footer"><div class="innov-votes">👍 0 vote</div><span class="badge badge-gold">⏳ En attente</span></div>`;
+  grid.prepend(card);
+}
+
+function resetInnovForm() {
+  innovCat = ''; innovStep = 1;
+  ['innovNom','innovEmail','innovTel','innovTitre','innovDesc','innovUrl']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.querySelectorAll('.innov-cat-pill').forEach(p => p.classList.remove('selected'));
+  ['innovFormStep1','innovFormStep2','innovFormStep3'].forEach((id,i) => {
+    const el = document.getElementById(id); if (el) el.style.display = i === 0 ? 'block' : 'none';
+  });
+  document.getElementById('innovFormDone').style.display = 'none';
+  const bar = document.getElementById('innovStepsBar');
+  if (bar) bar.querySelectorAll('.innov-submit-step').forEach((s, i) => {
+    s.className = 'innov-submit-step' + (i === 0 ? ' active' : '');
+  });
+}
+
+// ── Init ──────────────────────────────────────────────────
+nextSignalStep(1);
+</script>
+</body>
+</html>
